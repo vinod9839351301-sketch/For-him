@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:url('https://i.ibb.co/7d6W8vgY/04eee2e6-7cd3-40d6-84fe-cb3ea9ffe9b6.jpg') no-repeat center center/cover;
+  height:100vh;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  text-align:center;
+  color:black;
+  padding:20px;
+}
+
+.active{ display:block; }
+
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+.zoom-in{
+  animation: zoomIn 3s forwards;
+}
+
+@keyframes zoomIn{
+  from{ transform:translate(-50%,-50%) scale(0.5); opacity:0; }
+  to{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:#ff4f8b;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+.text{
+  margin-top:20px;
+  font-size:20px;
+}
+
+.collage-img {
+  display:block;
+  margin:0 auto;
+  width: 90%;
+  max-width: 350px;
+  border-radius: 15px;
+  animation: zoomIn 1.5s ease;
+}
+
+.wish-text {
+  margin-top: 20px;
+  font-size: 18px;
+  color: black;
+  font-family: Arial, sans-serif;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="happy-birthday-to-you-background-music-for-the-holiday-piano-version-316324.mp3" loop></audio>
+<audio id="lightSound" src="match-lighting-candle-81020.mp3"></audio>
+<audio id="blowSound" src="firework-candle-76282.mp3"></audio>
+
+<div class="page active" id="page1">
+  <div class="center zoom-in">
+    <img src="https://i.ibb.co/vns0dMc/sticker.png" width="220"><br>
+    <div class="text">Please tap this!!</div>
+    <button onclick="nextPage(2)">Next</button>
+  </div>
+</div>
+
+<div class="page" id="page2">
+  <div class="center zoom-in">
+    <img id="cake" src="https://i.ibb.co/39cZdCSP/cake.png" width="260"><br>
+    <div class="text">Blow the candles ⭐</div>
+    <button onclick="blow()">Blow</button>
+  </div>
+</div>
+
+<div class="page" id="page3">
+  <div class="center" style="flex-direction: column; display:flex; justify-content:center; align-items:center; height:100%;">
+    <img 
+      src="https://i.ibb.co/4n2LL9VW/IMG-20260131-144637.jpg" 
+      class="collage-img"
+      alt="Memories Collage"
+      style="margin-bottom: 40px;"
+    />
+    <p class="wish-text">
+      Wish uhh a vry vry happiiiiiiest b'dayy 💗<br>
+      May God always bless uh <br>
+      Stay mastikhor as uh are, no need to change<br>
+      Baki to sb ok h jiiii🧿
+    </p>
+  </div>
+</div>
+
+<script>
+function nextPage(n){
+  const music = document.getElementById("bgMusic");
+  if(music.paused){
+    music.play();
+  }
+
+  document.querySelector('.active').classList.remove('active');
+  document.getElementById('page'+n).classList.add('active');
+
+  if(n === 2){
+    document.getElementById('lightSound').play();
+  }
+}
+
+function blow(){
+  document.getElementById('cake').style.opacity="0.6";
+  document.getElementById('blowSound').play();
+
+  setTimeout(()=>{
+    nextPage(3);
+  },1500);
+}
+</script>
+
+</body>
+</html>
