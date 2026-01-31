@@ -5,7 +5,24 @@
 <title>Birthday Surprise</title>
 
 <style>
-body{
+<body><audio id="bdaySong" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div style="text-align: center; margin-top: 20px;">
+    <button onclick="playMusic()" id="musicBtn" style="padding: 12px 25px; background: #ff4757; color: white; border: none; border-radius: 50px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        Click for Music 🎵
+    </button>
+</div>
+
+<script>
+function playMusic() {
+  var audio = document.getElementById("bdaySong");
+  var btn = document.getElementById("musicBtn");
+  audio.play();
+  btn.style.display = "none"; // Gaana bajne ke baad button chhup jayega
+}
+</script>
   margin:0;
   font-family: Arial, sans-serif;
   background:url('https://i.ibb.co/7d6W8vgY/04eee2e6-7cd3-40d6-84fe-cb3ea9ffe9b6.jpg') no-repeat center center/cover;
